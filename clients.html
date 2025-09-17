@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GatsheniSizwe | Clients</title>
+    <style>
+        :root {
+            --primary-green: #2e8b57;
+            --dark-green: #1f6b3d;
+            --light-green: #e8f5e9;
+            --grey-dark: #333333;
+            --grey-medium: #666666;
+            --grey-light: #f5f5f5;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--grey-light);
+            color: var(--grey-dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: var(--grey-dark);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-green);
+        }
+        
+        nav ul li a.active {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+        
+        .page-header {
+            background-color: var(--primary-green);
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .client-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .client-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .client-logo {
+            width: 150px;
+            height: 80px;
+            object-fit: contain;
+            margin: 0 auto 1rem;
+            filter: grayscale(100%);
+            transition: var(--transition);
+        }
+        
+        .client-card:hover .client-logo {
+            filter: grayscale(0%);
+        }
+        
+        .testimonials {
+            margin-top: 4rem;
+        }
+        
+        .testimonial-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '\201C';
+            font-size: 5rem;
+            color: rgba(46, 139, 87, 0.1);
+            position: absolute;
+            top: 10px;
+            left: 10px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--primary-green);
+            text-align: right;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            margin-top: 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .btn:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: var(--grey-medium);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        footer {
+            background-color: var(--grey-dark);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin: 0 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-green);
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            .logo {
+                margin-bottom: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">GatsheniSizwe</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="clients.html" class="active">Clients</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-header">
+            <h1>Our Clients</h1>
+            <p>Trusted by industry leaders across multiple sectors</p>
+        </section>
+
+        <section>
+            <div class="section-title">
+                <h2>Who We Work With</h2>
+                <p>We've had the privilege of partnering with these outstanding organizations</p>
+            </div>
+            
+            <div class="clients-grid">
+                <div class="client-card">
+                    <img src="https://via.placeholder.com/150x80?text=GreenTech" alt="GreenTech" class="client-logo">
+                    <h3>GreenTech Industries</h3>
+                    <p>Renewable Energy Sector</p>
+                </div>
+                
+                <div class="client-card">
+                    <img src="https://via.placeholder.com/150x80?text=EcoBuild" alt="EcoBuild" class="client-logo">
+                    <h3>EcoBuild Construction</h3>
+                    <p>Sustainable Building</p>
+                </div>
+                
+                <div class="client-card">
+                    <img src="https://via.placeholder.com/150x80?text=NatureFoods" alt="NatureFoods" class="client-logo">
+                    <h3>NatureFoods</h3>
+                    <p>Organic Food Production</p>
+                </div>
+                
+                <div class="client-card">
+                    <img src="https://via.placeholder.com/150x80?text=CleanWater" alt="CleanWater" class="client-logo">
+                    <h3>CleanWater Utilities</h3>
+                    <p>Water Management</p>
+                </div>
+                
+                <div class="client-card">
+                    <img src="https://via.placeholder.com/150x80?text=UrbanGreen" alt="UrbanGreen" class="client-logo">
+                    <h3>UrbanGreen Cities</h3>
+                    <p>Municipal Sustainability</p>
+                </div>
+                
+                <div class="client-card">
+                    <img src="https://via.placeholder.com/150x80?text=FutureEnergy" alt="FutureEnergy" class="client-logo">
+                    <h3>FutureEnergy Corp</h3>
+                    <p>Energy Innovation</p>
+                </div>
+            </div>
+            
+            <div class="testimonials">
+                <div class="section-title">
+                    <h2>Client Testimonials</h2>
+                    <p>Hear what our clients say about working with us</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"GatsheniSizwe transformed our approach to sustainability. Their team provided actionable insights that helped us reduce our carbon footprint by 40% while improving operational efficiency. The return on investment was evident within the first year."</p>
+                    <p class="testimonial-author">- Sarah Johnson, CEO of GreenTech Industries</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Working with GatsheniSizwe was a game-changer for our construction projects. Their expertise in sustainable materials and energy-efficient design helped us achieve LEED Platinum certification on three consecutive projects."</p>
+                    <p class="testimonial-author">- Michael Chen, Director at EcoBuild Construction</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The waste management system GatsheniSizwe implemented for our food production facilities has saved us over $250,000 annually in disposal costs while dramatically improving our sustainability metrics. Their team is professional, knowledgeable, and truly committed to environmental solutions."</p>
+                    <p class="testimonial-author">- Emily Rodriguez, Sustainability Officer at NatureFoods</p>
+                </div>
+            </div>
+            
+            <div class="section-title" style="margin-top: 4rem;">
+                <h2>Ready to Join Our Growing List of Satisfied Clients?</h2>
+                <a href="contact.html" class="btn">Get Started Today</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>&copy; 2025 GatsheniSizwe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>
